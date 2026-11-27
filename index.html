@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://script.google.com https://script.googleusercontent.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="theme-color" content="#161531">
+  <meta name="description" content="Новогодний обмен подарками с квантовой жеребьёвкой.">
+  <title>Квантовый Тайный Санта</title>
+  <link rel="stylesheet" href="./santa.css">
+  <script defer src="./santa.js"></script>
+</head>
+<body>
+  <div class="shell">
+    <header class="masthead"><a class="brand" href="./" aria-label="Квантовый Санта"><span class="orbital" aria-hidden="true">✳</span><span>КВАНТОВЫЙ САНТА</span></a><span class="season">Новогодний обмен</span></header>
+    <main>
+      <div class="layout">
+        <section class="hero" aria-labelledby="title">
+          <div class="sky" aria-hidden="true">
+            <div class="halo"></div>
+            <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div><div class="orbit orbit-c"></div>
+            <span class="glint g1">✦</span><span class="glint g2">✦</span><span class="glint g3">✧</span><span class="glint g4">✦</span><span class="glint g5">✧</span><span class="glint g6">✦</span>
+            <div class="parcel"><div class="parcel-top"></div><div class="parcel-front"></div><div class="parcel-side"></div><div class="bow bow-a"></div><div class="bow bow-b"></div></div>
+            <span class="particle p1"></span><span class="particle p2"></span><span class="particle p3"></span>
+          </div>
+          <h1 id="title">Квантовый<br><em>Тайный Санта</em></h1>
+          <p>Кому достанется ваш подарок, решит квантовая жеребьёвка.</p>
+        </section>
+        <section class="station" aria-label="Обмен подарками">
+          <div id="app"><div class="panel"><p class="muted">Загружаем обмен…</p></div></div>
+          <div id="message" role="status" aria-live="polite"></div>
+          <noscript><p>Включите JavaScript, чтобы зарегистрироваться и открыть результат.</p></noscript>
+        </section>
+      </div>
+      <details class="rules"><summary>Как проходит жеребьёвка</summary><div><p>Сначала участники регистрируются по общей ссылке. Когда список готов, организатор запускает жеребьёвку и регистрация закрывается.</p><p>Квантовый генератор участвует в случайном выборе распределения. Каждый дарит одному человеку и получает один подарок. Подарок самому себе исключён.</p><p>Имя получателя и его пожелания открываются по личной ссылке участника.</p></div></details>
+    </main>
+    <footer><span>Квантовый Тайный Санта</span><span>Каждому по подарку <span aria-hidden="true">✦</span></span></footer>
+  </div>
+</body>
+</html>
