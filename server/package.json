@@ -1,0 +1,11 @@
+{
+  "name": "iscrop-quantum-santa",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test test/santa.test.mjs",
+    "start": "node server.mjs"
+  }
+}

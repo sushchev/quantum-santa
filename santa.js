@@ -14,6 +14,7 @@
   let busy = false;
   let dialog = null;
   let revealed = false;
+  let recoveredLink = null;
   if (fragment.has('gift') && guest) storeGuest();
 
   function storedGuest() {
@@ -85,7 +86,7 @@
     const done = Boolean(state.drawnAt);
     const list = state.roster.length ? '<ul class="roster" aria-label="Список участников">' +
       state.roster.map(person => '<li><span>' + escape(person.name) + '</span>' +
-        (done ? '' : '<button class="text-button" type="button" data-remove="' + person.key +
+        (done ? '<button class="text-button" type="button" data-recover="' + escape(person.key) + '">Восстановить ссылку</button>' : '<button class="text-button" type="button" data-remove="' + person.key +
           '" aria-label="Удалить ' + escape(person.name) + '">Удалить</button>') + '</li>').join('') + '</ul>' : '';
     let confirm = '';
     if (dialog?.action === 'draw') {
@@ -107,7 +108,8 @@
         (state.total < 2 || dialog ? ' disabled' : '') + '>Провести жеребьёвку</button>' +
         '<button class="secondary" data-do="refresh">Обновить список</button></div>' +
         (state.total < 2 ? '<p class="muted facts">Для жеребьёвки нужны хотя бы двое.</p>' : '')) +
-      confirm);
+      (recoveredLink ? copyField('recovered-link', 'Восстановленная личная ссылка', recoveredLink) +
+        '<button class="secondary" data-do="hideRecovery">Скрыть ссылку</button>' : '') + confirm);
   }
 
   function showParticipant() {
@@ -124,7 +126,7 @@
           '<button class="secondary" data-do="refresh">Проверить результат</button>') +
         copyField('personal', 'Ваша личная ссылка', link('gift', guest)));
     } else if (done) {
-      panel(title + '<p class="muted">Регистрация закрыта. Если вы участвовали, откройте сохранённую личную ссылку.</p>');
+      panel(title + '<p class="muted">Регистрация закрыта. Откройте сохранённую личную ссылку. Если потеряли её, обратитесь к организатору за восстановлением.</p>');
     } else {
       panel(title + '<p class="muted">' + totalText(state.total) + ' в списке. Запишитесь, чтобы принять участие.</p>' +
         '<form id="join" class="forms"><div><label for="name">Ваше имя</label><input id="name" name="name" required minlength="2" maxlength="64" ' +
@@ -215,6 +217,18 @@
         feedback('Ссылка выделена. Скопируйте её.');
       }
     }
+    if (button.dataset.recover) {
+      run(button, async () => {
+        recoveredLink = null;
+        const result = await api('view', { recoveryKey: button.dataset.recover });
+        if (typeof result.recovery !== 'string' || !/^r1\.[a-f0-9]{64}\.[a-f0-9]{64}$/.test(result.recovery))
+          throw new Error('Восстановление ещё недоступно на сервере.');
+        recoveredLink = link('gift', result.recovery);
+        showAdmin();
+        feedback('Скопируйте ссылку и передайте только этому участнику.');
+      });
+      return;
+    }
     if (button.dataset.remove) {
       const person = state.roster.find(p => p.key === button.dataset.remove);
       dialog = { action: 'remove', ...person };
@@ -222,6 +236,11 @@
       app.querySelector('[data-do="confirm"]').focus();
     }
     switch (button.dataset.do) {
+      case 'hideRecovery':
+        recoveredLink = null;
+        showAdmin();
+        feedback('');
+        break;
       case 'refresh':
         dialog = null;
         feedback('');
